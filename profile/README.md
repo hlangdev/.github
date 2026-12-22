@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://github.com/hlangdev/h-lang"><img src="https://raw.githubusercontent.com/hlangdev/h-lang/main/logo.png" alt="H logo" width="96" height="96"></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/hlangdev/hv-lang"><img src="https://raw.githubusercontent.com/hlangdev/hv-lang/main/logo.png?v=4" alt="HV (H Vigil) emerald sentinel crest logo" width="96" height="96"></a>
+  <a href="https://github.com/hlangdev/hv-lang"><img src="https://raw.githubusercontent.com/hlangdev/hv-lang/main/logo.png?v=5" alt="HV (H Vigil) blue geometric monogram logo" width="96" height="96"></a>
 </p>
 
 <h1 align="center">H &amp; HV ("H Vigil")</h1>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/hlangdev/h-lang/releases/tag/v0.5.1"><img alt="H latest release: v0.5.1" src="https://img.shields.io/badge/H_Release-v0.5.1-c91843.svg"></a>
-  <a href="https://github.com/hlangdev/hv-lang/releases/tag/v0.0.2"><img alt="HV latest release: v0.0.2" src="https://img.shields.io/badge/HV_Release-v0.0.2-0d8a50.svg"></a>
+  <a href="https://github.com/hlangdev/hv-lang/releases/tag/v0.0.2"><img alt="HV latest release: v0.0.2" src="https://img.shields.io/badge/HV_Release-v0.0.2-185ec0.svg"></a>
   <a href="https://github.com/hlangdev/h-lang/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a>
   <a href="https://h-lang.dev"><img alt="Website: h-lang.dev" src="https://img.shields.io/badge/Website-h--lang.dev-c91843.svg"></a>
 </p>
