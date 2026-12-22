@@ -12,10 +12,9 @@
 
 <p align="center">
   <a href="https://github.com/hlangdev/h-lang/releases/tag/v0.5.1"><img alt="H latest release: v0.5.1" src="https://img.shields.io/badge/H_Release-v0.5.1-c91843.svg"></a>
+  <a href="https://github.com/hlangdev/hv-lang/releases/tag/v0.0.1"><img alt="HV latest release: v0.0.1" src="https://img.shields.io/badge/HV_Release-v0.0.1-c91843.svg"></a>
   <a href="https://github.com/hlangdev/h-lang/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a>
   <a href="https://h-lang.dev"><img alt="Website: h-lang.dev" src="https://img.shields.io/badge/Website-h--lang.dev-c91843.svg"></a>
-  <a href="https://github.com/hlangdev/h-lang/blob/main/SPEC.md"><img alt="H Spec: frozen at 0.5.0" src="https://img.shields.io/badge/H_Spec-Frozen_at_0.5.0-555555.svg"></a>
-  <a href="https://github.com/hlangdev/hv-lang/releases/tag/v0.0.1"><img alt="HV latest release: v0.0.1" src="https://img.shields.io/badge/HV_Release-v0.0.1-c91843.svg"></a>
 </p>
 
 <p align="center">
