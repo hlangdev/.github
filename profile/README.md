@@ -1,7 +1,7 @@
 <p align="center">
-  <a href="https://github.com/hlangdev/h-lang"><img src="https://raw.githubusercontent.com/hlangdev/h-lang/main/logo.png" alt="H logo" width="96"></a>
+  <a href="https://github.com/hlangdev/h-lang"><img src="https://raw.githubusercontent.com/hlangdev/h-lang/main/logo.png" alt="H logo" width="96" height="96"></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/hlangdev/hv-lang"><img src="https://raw.githubusercontent.com/hlangdev/hv-lang/main/logo.png" alt="HV (H Vigil) logo" width="96"></a>
+  <a href="https://github.com/hlangdev/hv-lang"><img src="https://raw.githubusercontent.com/hlangdev/hv-lang/main/logo.png?v=3" alt="HV (H Vigil) logo" width="96" height="96"></a>
 </p>
 
 <h1 align="center">H &amp; HV ("H Vigil")</h1>
