@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://github.com/hlangdev/h-lang"><img src="https://raw.githubusercontent.com/hlangdev/h-lang/main/logo.png" alt="H logo" width="96" height="96"></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/hlangdev/hv-lang"><img src="https://raw.githubusercontent.com/hlangdev/hv-lang/main/logo.png?v=3" alt="HV (H Vigil) logo" width="96" height="96"></a>
+  <a href="https://github.com/hlangdev/hv-lang"><img src="https://raw.githubusercontent.com/hlangdev/hv-lang/main/logo.png?v=4" alt="HV (H Vigil) emerald sentinel crest logo" width="96" height="96"></a>
 </p>
 
 <h1 align="center">H &amp; HV ("H Vigil")</h1>
@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/hlangdev/h-lang/releases/tag/v0.5.1"><img alt="H latest release: v0.5.1" src="https://img.shields.io/badge/H_Release-v0.5.1-c91843.svg"></a>
-  <a href="https://github.com/hlangdev/hv-lang/releases/tag/v0.0.1"><img alt="HV latest release: v0.0.1" src="https://img.shields.io/badge/HV_Release-v0.0.1-c91843.svg"></a>
+  <a href="https://github.com/hlangdev/hv-lang/releases/tag/v0.0.2"><img alt="HV latest release: v0.0.2" src="https://img.shields.io/badge/HV_Release-v0.0.2-0d8a50.svg"></a>
   <a href="https://github.com/hlangdev/h-lang/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a>
   <a href="https://h-lang.dev"><img alt="Website: h-lang.dev" src="https://img.shields.io/badge/Website-h--lang.dev-c91843.svg"></a>
 </p>
@@ -92,7 +92,7 @@ Installing `h-lang` provides nine binaries: `hlc` (compiler, test runner, MCP se
 | Repository | License | Latest | Description |
 | :--- | :--- | :--- | :--- |
 | [h-lang](https://github.com/hlangdev/h-lang) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/h-lang/blob/main/LICENSE) | [`v0.5.1`](https://github.com/hlangdev/h-lang/releases/tag/v0.5.1) | Self-hosted H compiler (`hlc`), GC runtime, 45-module `std/`, specification, and CLI toolchain |
-| [hv-lang](https://github.com/hlangdev/hv-lang) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hv-lang/blob/main/LICENSE) | [`v0.0.1`](https://github.com/hlangdev/hv-lang/releases/tag/v0.0.1) | Security-hardened systems dialect of H (`.hlv`) with `hvc`, dual-plane Broker/Target kernel sandboxing, quantitative provenance budgets, staged CoW commits, and verified HVBC policy bytecode |
+| [hv-lang](https://github.com/hlangdev/hv-lang) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hv-lang/blob/main/LICENSE) | [`v0.0.2`](https://github.com/hlangdev/hv-lang/releases/tag/v0.0.2) | Security-hardened systems dialect of H (`.hlv`) with `hvc`, dual-plane Broker/Target kernel sandboxing, quantitative provenance budgets, staged CoW commits, and verified HVBC policy bytecode |
 | [hllibs](https://github.com/hlangdev/hllibs) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hllibs/blob/main/LICENSE) | [`v0.5.1`](https://github.com/hlangdev/hllibs/releases/tag/v0.5.1) | 31 official packages covering windowing, graphics, GPU compute, GUI, TUI, math, physics, ECS, audio, input, event loop, web, WebSockets, Redis, SQLite, `@[nogc]` I/O, crypto (including ML-KEM and ML-DSA), compression, wire and text formats, concurrency, CLI, dates, and tensor inference (`hlgpu` is BSD-3-Clause) |
 | [hlgpu](https://github.com/hlangdev/hlgpu) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hlgpu/blob/main/LICENSE) | [`v0.1.0`](https://github.com/hlangdev/hlgpu/releases/tag/v0.1.0) | Dynamic Vulkan 1.1+ compute runtime and SPIR-V 1.3 kernel builder (`libvulkan`, MoltenVK, `vulkan-1.dll`) |
 | [hl-zip](https://github.com/hlangdev/hl-zip) | [![MIT](https://img.shields.io/badge/MIT-yellow.svg)](https://github.com/hlangdev/hl-zip/blob/main/LICENSE) | [`v0.1.0`](https://github.com/hlangdev/hl-zip/releases/tag/v0.1.0) | Parallel lossless compression library and `hlz` CLI (`HLZ1` container, pre-filters, LZ77, 4-way tANS) |
@@ -144,7 +144,7 @@ Release archives and `SHA256SUMS.txt` are published on [GitHub Releases](https:/
 - **Backends:** LLVM (`LLVM 19+`, developed on LLVM 23) is the default when enabled. `--backend c` targets the C11 bootstrap subset and rejects unsupported constructs with explicit diagnostics.
 - **Supported targets:** Prebuilt archives cover Linux (`x86_64`, `aarch64`), Windows (`x86_64` MSVC), macOS (`arm64`), and FreeBSD (`x86_64`). Cross-target object emission also supports `armv7a-linux-gnueabihf`, `arm-none-eabi`, `i686-linux-gnu`, `i686-pc-windows-msvc`, and `aarch64-pc-windows-msvc` (native ARM32 and Windows ARM64 runtimes are not CI-tested).
 - **Tooling integrations:** `hlc --mcp` runs a stdio JSON-RPC server for diagnostics, ABI layout inspection, IR/header emission, and builds (`--mcp-root` confines filesystem access, and `--mcp-allow-exec` gates test execution). `--emit-cert` and `hlc verify-cert` generate and check SHA-256 / Ed25519 certificates for frontend checks, `@[nogc]` freedom, `with_arena` non-escape, and target C-ABI layouts (not backend machine-code generation).
-- **HV ("H Vigil") status:** Currently at `v0.0.1`; `hvc` is self-hosted in H (LLVM default, `--backend=c11` supported) with dual-plane Broker/Target runtime support on Linux, FreeBSD, macOS, and Windows.
+- **HV ("H Vigil") status:** Currently at `v0.0.2`; `hvc` is self-hosted in H (LLVM default, `--backend=c11` supported) with dual-plane Broker/Target runtime support on Linux, FreeBSD, macOS, and Windows.
 
 ## Links
 
