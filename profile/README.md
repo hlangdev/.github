@@ -1,18 +1,21 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/hlangdev/h-lang/main/logo.png" alt="H logo" width="96">
+  <a href="https://github.com/hlangdev/h-lang"><img src="https://raw.githubusercontent.com/hlangdev/h-lang/main/logo.png" alt="H logo" width="96"></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/hlangdev/hv-lang"><img src="https://raw.githubusercontent.com/hlangdev/hv-lang/main/logo.png" alt="HV (H Vigil) logo" width="96"></a>
 </p>
 
-<h1 align="center">H Programming Language</h1>
+<h1 align="center">H &amp; HV ("H Vigil")</h1>
 
 <p align="center">
-  A statically typed, ahead-of-time compiled language (<code>.hln</code>) for application and systems work.
+  <strong>H</strong> (<code>.hln</code>) is a statically typed, ahead-of-time compiled language for application and systems work. <strong>HV ("H Vigil")</strong> (<code>.hlv</code>) is its security-hardened systems dialect.
 </p>
 
 <p align="center">
-  <a href="https://github.com/hlangdev/h-lang/releases/tag/v0.5.1"><img alt="Latest release: v0.5.1" src="https://img.shields.io/badge/Release-v0.5.1-c91843.svg"></a>
+  <a href="https://github.com/hlangdev/h-lang/releases/tag/v0.5.1"><img alt="H latest release: v0.5.1" src="https://img.shields.io/badge/H_Release-v0.5.1-c91843.svg"></a>
   <a href="https://github.com/hlangdev/h-lang/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a>
   <a href="https://h-lang.dev"><img alt="Website: h-lang.dev" src="https://img.shields.io/badge/Website-h--lang.dev-c91843.svg"></a>
-  <a href="https://github.com/hlangdev/h-lang/blob/main/SPEC.md"><img alt="Spec: frozen at 0.5.0" src="https://img.shields.io/badge/Spec-Frozen_at_0.5.0-555555.svg"></a>
+  <a href="https://github.com/hlangdev/h-lang/blob/main/SPEC.md"><img alt="H Spec: frozen at 0.5.0" src="https://img.shields.io/badge/H_Spec-Frozen_at_0.5.0-555555.svg"></a>
+  <a href="https://github.com/hlangdev/hv-lang/blob/main/SPEC.md"><img alt="HV Spec: Draft v0.4.1" src="https://img.shields.io/badge/HV_Spec-Draft_v0.4.1-555555.svg"></a>
 </p>
 
 <p align="center">
@@ -74,13 +77,23 @@ end
 
 Run with `hlc run sample.hln` to print `origin: (4, 3) dot=25 buf0=15`.
 
+## What HV ("H Vigil") is
+
+[HV ("H Vigil")](https://github.com/hlangdev/hv-lang) (`.hlv`) is a security-hardened systems dialect of H. Its self-hosted compiler (`hvc`, written in H) compiles single-source programs into a kernel-partitioned Broker and Target executable with verified policy bytecode.
+
+- **Dual-plane kernel sandboxing:** Application code and C FFI execute in an unprivileged Target sandbox (`seccomp-bpf` + Landlock on Linux, Capsicum on FreeBSD, Seatbelt on macOS, Restricted Token + Job Object + Win32k lockdown on Windows) supervised by an `@[nogc]` Broker over IPC and shared memory.
+- **Quantitative provenance budgets:** `hvc` tracks origin tiers (`trusted` through `net_untrusted`), branch-bit leakage (`pc_bits`), and `@[opaque]` residual capacity (`res_bits`), rejecting unannotated `extern "C"` declarations by default.
+- **Scoped intents and staged CoW commits:** `with_intent` blocks enforce Deterministic Capability Automata (`DCA`), path and host limits, and copy-on-write staged filesystem writes with Shannon entropy-delta inspection and an append-only 64-byte Causal Ledger.
+- **Verified HVBC policy bytecode:** `meta` handlers compile to loop-free 32-bit register bytecode (`.rodata.hv_bc`) verified in linear time at startup, paired with `.note.hv` BLAKE3 build lineage metadata.
+
 ## Toolchain & Core Repositories
 
-Installing `h-lang` provides nine binaries: `hlc` (compiler, test runner, MCP server, and certificate tool), `hlfmt` (formatter), `hl-lsp` (language server), `hlproj` (projectional AST editor), `hlpkg` (package manager), `hl-bindgen-cpp`, `hl-bindgen-v`, `hlcheck` (file hygiene checker), and `hlrun` (directory and `tasks.json` runner).
+Installing `h-lang` provides nine binaries: `hlc` (compiler, test runner, MCP server, and certificate tool), `hlfmt` (formatter), `hl-lsp` (language server), `hlproj` (projectional AST editor), `hlpkg` (package manager), `hl-bindgen-cpp`, `hl-bindgen-v`, `hlcheck` (file hygiene checker), and `hlrun` (directory and `tasks.json` runner). Installing `hv-lang` provides `hvc` for `.hlv` sources.
 
 | Repository | License | Latest | Description |
 | :--- | :--- | :--- | :--- |
 | [h-lang](https://github.com/hlangdev/h-lang) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/h-lang/blob/main/LICENSE) | [`v0.5.1`](https://github.com/hlangdev/h-lang/releases/tag/v0.5.1) | Self-hosted H compiler (`hlc`), GC runtime, 45-module `std/`, specification, and CLI toolchain |
+| [hv-lang](https://github.com/hlangdev/hv-lang) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hv-lang/blob/main/LICENSE) | - | Security-hardened systems dialect of H (`.hlv`) with `hvc`, dual-plane Broker/Target kernel sandboxing, quantitative provenance budgets, staged CoW commits, and verified HVBC policy bytecode |
 | [hllibs](https://github.com/hlangdev/hllibs) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hllibs/blob/main/LICENSE) | [`v0.5.1`](https://github.com/hlangdev/hllibs/releases/tag/v0.5.1) | 31 official packages covering windowing, graphics, GPU compute, GUI, TUI, math, physics, ECS, audio, input, event loop, web, WebSockets, Redis, SQLite, `@[nogc]` I/O, crypto (including ML-KEM and ML-DSA), compression, wire and text formats, concurrency, CLI, dates, and tensor inference (`hlgpu` is BSD-3-Clause) |
 | [hlgpu](https://github.com/hlangdev/hlgpu) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hlgpu/blob/main/LICENSE) | [`v0.1.0`](https://github.com/hlangdev/hlgpu/releases/tag/v0.1.0) | Dynamic Vulkan 1.1+ compute runtime and SPIR-V 1.3 kernel builder (`libvulkan`, MoltenVK, `vulkan-1.dll`) |
 | [hl-zip](https://github.com/hlangdev/hl-zip) | [![MIT](https://img.shields.io/badge/MIT-yellow.svg)](https://github.com/hlangdev/hl-zip/blob/main/LICENSE) | [`v0.1.0`](https://github.com/hlangdev/hl-zip/releases/tag/v0.1.0) | Parallel lossless compression library and `hlz` CLI (`HLZ1` container, pre-filters, LZ77, 4-way tANS) |
@@ -123,7 +136,7 @@ make bootstrap
 ./scripts/install.sh
 ```
 
-Release archives and `SHA256SUMS.txt` are published on [GitHub Releases](https://github.com/hlangdev/h-lang/releases).
+Release archives and `SHA256SUMS.txt` are published on [GitHub Releases](https://github.com/hlangdev/h-lang/releases). For **HV ("H Vigil")** (`hvc`), see the install scripts and source build steps in [hv-lang](https://github.com/hlangdev/hv-lang#install).
 
 ## Status & Language Stability
 
@@ -132,12 +145,14 @@ Release archives and `SHA256SUMS.txt` are published on [GitHub Releases](https:/
 - **Backends:** LLVM (`LLVM 19+`, developed on LLVM 23) is the default when enabled. `--backend c` targets the C11 bootstrap subset and rejects unsupported constructs with explicit diagnostics.
 - **Supported targets:** Prebuilt archives cover Linux (`x86_64`, `aarch64`), Windows (`x86_64` MSVC), macOS (`arm64`), and FreeBSD (`x86_64`). Cross-target object emission also supports `armv7a-linux-gnueabihf`, `arm-none-eabi`, `i686-linux-gnu`, `i686-pc-windows-msvc`, and `aarch64-pc-windows-msvc` (native ARM32 and Windows ARM64 runtimes are not CI-tested).
 - **Tooling integrations:** `hlc --mcp` runs a stdio JSON-RPC server for diagnostics, ABI layout inspection, IR/header emission, and builds (`--mcp-root` confines filesystem access, and `--mcp-allow-exec` gates test execution). `--emit-cert` and `hlc verify-cert` generate and check SHA-256 / Ed25519 certificates for frontend checks, `@[nogc]` freedom, `with_arena` non-escape, and target C-ABI layouts (not backend machine-code generation).
+- **HV ("H Vigil") status:** Specification is at Draft `v0.4.1`; `hvc` is self-hosted in H (LLVM default, `--backend=c11` supported) with dual-plane Broker/Target runtime support on Linux, FreeBSD, macOS, and Windows.
 
 ## Links
 
 - **Website:** [h-lang.dev](https://h-lang.dev)
 - **Documentation & Wiki:** [h-lang.dev/wiki](https://h-lang.dev/wiki/) · [h-lang/wiki](https://github.com/hlangdev/h-lang/tree/main/wiki)
-- **Language Specification:** [SPEC.md](https://github.com/hlangdev/h-lang/blob/main/SPEC.md)
+- **Language Specification:** [H SPEC.md](https://github.com/hlangdev/h-lang/blob/main/SPEC.md) · [HV SPEC.md](https://github.com/hlangdev/hv-lang/blob/main/SPEC.md)
+- **HV ("H Vigil"):** [hlangdev/hv-lang](https://github.com/hlangdev/hv-lang) · [CHANGELOG.md](https://github.com/hlangdev/hv-lang/blob/main/CHANGELOG.md)
 - **Library Catalog & Guides:** [h-lang.dev/hllib](https://h-lang.dev/hllib/) · [hllibs/wiki](https://github.com/hlangdev/hllibs/tree/main/wiki)
 - **Releases & Changelog:** [GitHub Releases](https://github.com/hlangdev/h-lang/releases) · [CHANGELOG.md](https://github.com/hlangdev/h-lang/blob/main/CHANGELOG.md)
 - **Benchmarks:** [BENCHMARKS.md](https://github.com/hlangdev/h-lang/blob/main/BENCHMARKS.md) · [hlangdev/hbench](https://github.com/hlangdev/hbench)
@@ -145,6 +160,6 @@ Release archives and `SHA256SUMS.txt` are published on [GitHub Releases](https:/
 
 ## License
 
-`h-lang` and `hllibs` are licensed under **Apache-2.0** (contributions follow Apache License 2.0 Section 5). The ecosystem repositories listed in the table above carry their own OSI-permissive `LICENSE` files.
+`h-lang`, `hv-lang`, and `hllibs` are licensed under **Apache-2.0** (contributions follow Apache License 2.0 Section 5). The ecosystem repositories listed in the table above carry their own OSI-permissive `LICENSE` files.
 
-Platform badges indicate OS target compatibility. H is an independent open-source project; see [NOTICE](https://github.com/hlangdev/h-lang/blob/main/NOTICE) and [THIRD_PARTY_NOTICES.txt](https://github.com/hlangdev/h-lang/blob/main/THIRD_PARTY_NOTICES.txt) for trademark and third-party notices.
+Platform badges indicate OS target compatibility. H and HV are independent open-source projects; see [h-lang NOTICE](https://github.com/hlangdev/h-lang/blob/main/NOTICE), [hv-lang NOTICE](https://github.com/hlangdev/hv-lang/blob/main/NOTICE), and [THIRD_PARTY_NOTICES.txt](https://github.com/hlangdev/h-lang/blob/main/THIRD_PARTY_NOTICES.txt) for trademark and third-party notices.
