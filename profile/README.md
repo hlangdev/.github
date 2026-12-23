@@ -1,10 +1,8 @@
 <p align="center">
-  <a href="https://github.com/hlangdev/h-lang"><img src="https://raw.githubusercontent.com/hlangdev/h-lang/main/logo.png" alt="H logo" width="96" height="96"></a>
-  &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/hlangdev/hv-lang"><img src="https://raw.githubusercontent.com/hlangdev/hv-lang/main/logo.png?v=5" alt="HV (H Vigil) blue geometric monogram logo" width="96" height="96"></a>
+  <a href="https://h-lang.dev">
+    <img src="./banner.png" alt="The H Project — H and HV (H Vigil)" width="100%">
+  </a>
 </p>
-
-<h1 align="center">H &amp; HV ("H Vigil")</h1>
 
 <p align="center">
   <strong>H</strong> (<code>.hln</code>) is a statically typed, ahead-of-time compiled language for application and systems work. <strong>HV ("H Vigil")</strong> (<code>.hlv</code>) is its security-hardened systems dialect.
