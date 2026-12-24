@@ -91,7 +91,7 @@ Installing `h-lang` gives you nine tools: `hlc` (compiler, test runner, MCP serv
 | [hv-lang](https://github.com/hlangdev/hv-lang) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hv-lang/blob/main/LICENSE) | Security-focused systems dialect (`.hlv`) with `hvc`, Broker/Target sandboxing, and policy bytecode |
 | [hllibs](https://github.com/hlangdev/hllibs) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hllibs/blob/main/LICENSE) | Standard companion packages for windowing, graphics, GPU compute, GUI, audio, crypto, compression, SQLite, web, and tensor inference (`hlgpu` is BSD-3-Clause) |
 | [hlgpu](https://github.com/hlangdev/hlgpu) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hlgpu/blob/main/LICENSE) | Dynamic Vulkan 1.1+ compute runtime and SPIR-V 1.3 kernel builder |
-| [hl-zip](https://github.com/hlangdev/hl-zip) | [![MIT](https://img.shields.io/badge/MIT-yellow.svg)](https://github.com/hlangdev/hl-zip/blob/main/LICENSE) | Parallel lossless compression library and `hlz` CLI (`HLZ1`, LZ77, 4-way tANS) |
+| [hl-zip](https://github.com/hlangdev/hllibs/tree/main/hl_zip) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hllibs/blob/main/LICENSE) | Parallel lossless compression library and `hlz` CLI (`HLZ1`, `LZ4`, `Zstd`) inside `hllibs` |
 | [hl-zbench](https://github.com/hlangdev/hl-zbench) | [![MIT](https://img.shields.io/badge/MIT-yellow.svg)](https://github.com/hlangdev/hl-zbench/blob/main/LICENSE) | Compression and tensor benchmark suite for `hl-zip` and `hltensor` |
 | [hbench](https://github.com/hlangdev/hbench) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hbench/blob/main/LICENSE) | Cross-language benchmark suite with parity checks, `hlbench`, and `hlbench-gui` |
 | [hlgrep](https://github.com/hlangdev/hlgrep) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hlgrep/blob/main/LICENSE) | Ripgrep-compatible search tool in pure H (`--no-gc`) with SIMD scanning and an NFA regex engine |
@@ -101,7 +101,7 @@ Installing `h-lang` gives you nine tools: `hlc` (compiler, test runner, MCP serv
 | [redoubt](https://github.com/hlangdev/redoubt) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/redoubt/blob/main/LICENSE) | 2.5D WAD/BSP first-person engine in H with a 32-bit software renderer and cross-platform windowing/audio |
 | [homebrew-hlang](https://github.com/hlangdev/homebrew-hlang) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/homebrew-hlang/blob/main/LICENSE) | Homebrew tap for H and companion tools on Linux and macOS |
 
-`hlgpu`, `hl-zip`, and `hl-zbench` live both as standalone repos and as packages inside `hllibs`.
+`hlgpu` and `hl-zbench` live both as standalone repos and as packages inside `hllibs`.
 
 ## Quick Install
 
