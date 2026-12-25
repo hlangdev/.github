@@ -95,7 +95,7 @@ Installing `h-lang` gives you nine tools: `hlc` (compiler, test runner, MCP serv
 | [hl-zbench](https://github.com/hlangdev/hl-zbench) | [![MIT](https://img.shields.io/badge/MIT-yellow.svg)](https://github.com/hlangdev/hl-zbench/blob/main/LICENSE) | Compression and tensor benchmark suite for `hl-zip` and `hltensor` |
 | [hbench](https://github.com/hlangdev/hbench) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hbench/blob/main/LICENSE) | Cross-language benchmark suite with parity checks, `hlbench`, and `hlbench-gui` |
 | [hlgrep](https://github.com/hlangdev/hlgrep) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hlgrep/blob/main/LICENSE) | Ripgrep-compatible search tool in pure H (`--no-gc`) with SIMD scanning and an NFA regex engine |
-| [hlav](https://github.com/hlangdev/hlav) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hlav/blob/main/LICENSE) | Audio container (`.hlav`), freestanding codec library (`libhlav`), and conversion CLI |
+| [shade](https://github.com/hlangdev/shade) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/shade/blob/main/LICENSE) | Fast native terminal emulator written in H for Wayland and X11 on Linux and FreeBSD |
 | [hlinfer](https://github.com/hlangdev/hlinfer) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hlinfer/blob/main/LICENSE) | Local LLM runner, OpenAI/Codex API server, and coding agent for `.safetensors` models (CPU and Vulkan GPU) |
 | [hlsand](https://github.com/hlangdev/hlsand) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hlsand/blob/main/LICENSE) | Multi-threaded falling-sand and thermodynamics sandbox (`@[nogc]`, Linux and FreeBSD `x86_64`) |
 | [redoubt](https://github.com/hlangdev/redoubt) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/redoubt/blob/main/LICENSE) | 2.5D WAD/BSP first-person engine in H with a 32-bit software renderer and cross-platform windowing/audio |
@@ -119,13 +119,27 @@ irm https://h-lang.dev/install.ps1 | iex
 
 Linking on Windows needs Visual Studio Build Tools or MinGW-w64 (`--linker gnu`).
 
+**Ubuntu PPA (`x86_64`):**
+
+```sh
+sudo add-apt-repository ppa:hlanguage/ppa
+sudo apt update
+sudo apt install h-lang
+```
+
+**FreeBSD Ports (`x86_64`, `aarch64`, `lang/h`, pending commit in [PR 302037](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=302037)):**
+
+```sh
+pkg install lang/h
+```
+
 **Homebrew (Linux and macOS):**
 
 ```sh
 brew install hlangdev/hlang/h-lang
 ```
 
-**Build from source** (needs GCC or Clang, and optionally LLVM 19+; pass `NO_LLVM=1 ./scripts/bootstrap.sh` for the C backend only):
+**Build from source** (needs GCC or Clang, and optionally LLVM 14+; pass `NO_LLVM=1 ./scripts/bootstrap.sh` for the C backend only):
 
 ```sh
 git clone https://github.com/hlangdev/h-lang.git
@@ -139,9 +153,9 @@ Release archives and `SHA256SUMS.txt` are on [GitHub Releases](https://github.co
 ## Status
 
 - **Frozen syntax:** H's syntax and grammar are frozen. Compiler releases focus on bug fixes, runtime stability, and tooling.
-- **Self-hosted:** `hlc`, the GC runtime (`runtime/hl_gc.hln`), `std/`, and the bundled tools are written in H. Cold builds bootstrap from C11 seeds (`bootstrap/hlc_seed.c`, `bootstrap/hlc_seed_nollvm.c`).
-- **Backends:** LLVM (`19+`, developed on 23) is the default when enabled. `--backend c` covers the C11 bootstrap subset and reports unsupported constructs directly.
-- **Targets:** Prebuilt archives ship for Linux (`x86_64`, `aarch64`), Windows (`x86_64` MSVC), macOS (`arm64`), and FreeBSD (`x86_64`). Cross-target object output also covers `armv7a-linux-gnueabihf`, `arm-none-eabi`, `i686-linux-gnu`, `i686-pc-windows-msvc`, and `aarch64-pc-windows-msvc` (native ARM32 and Windows ARM64 runtimes are not CI-tested).
+- **Self-hosted:** `hlc`, the GC runtime (`runtime/hl_gc.hln`), `std/`, and the bundled tools are written in H. Cold builds bootstrap from compressed C11 seeds (`bootstrap/hlc_seed.c.gz`, `bootstrap/hlc_seed_nollvm.c.gz`).
+- **Backends:** LLVM (`14+`, developed on 22–23) is the default when enabled. `--backend c` covers the C11 bootstrap subset and reports unsupported constructs directly.
+- **Targets:** Prebuilt archives ship for Linux (`x86_64`, `aarch64`), Windows (`x86_64` MSVC), macOS (`arm64`), and FreeBSD (`x86_64`). Cross-target output also covers freestanding WebAssembly (`wasm32-unknown-unknown`, linked via `wasm-ld`) plus `armv7a-linux-gnueabihf`, `arm-none-eabi`, `i686-linux-gnu`, `i686-pc-windows-msvc`, and `aarch64-pc-windows-msvc` (native ARM32 and Windows ARM64 runtimes are not CI-tested).
 - **MCP and certificates:** `hlc --mcp` serves diagnostics, layout queries, IR/header output, and builds over stdio JSON-RPC (`--mcp-root` restricts file access; `--mcp-allow-exec` gates running tests). `--emit-cert` and `hlc verify-cert` cover frontend checks, `@[nogc]` freedom, `with_arena` non-escape, and C-ABI layouts (not backend codegen).
 - **HV:** `hvc` is self-hosted in H (LLVM default, `--backend=c11` supported) on Linux, FreeBSD, macOS, and Windows. See [hv-lang Releases](https://github.com/hlangdev/hv-lang/releases) and [CHANGELOG.md](https://github.com/hlangdev/hv-lang/blob/main/CHANGELOG.md).
 
