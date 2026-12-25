@@ -127,12 +127,6 @@ sudo apt update
 sudo apt install h-lang
 ```
 
-**FreeBSD Ports (`x86_64`, `aarch64`, `lang/h`, pending commit in [PR 302037](https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=302037)):**
-
-```sh
-pkg install lang/h
-```
-
 **Homebrew (Linux and macOS):**
 
 ```sh
