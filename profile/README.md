@@ -74,7 +74,7 @@ Run `hlc run sample.hln` to print `origin: (4, 3) dot=25 buf0=15`.
 
 ## What HV ("H Vigil") is
 
-[HV ("H Vigil")](https://github.com/hlangdev/hv-lang) (`.hlv`) is a security-focused systems dialect of H. Its self-hosted compiler (`hvc`, written in H) splits each program into a supervising Broker and a sandboxed Target binary.
+[HV ("H Vigil")](https://github.com/hlangdev/hv-lang) (`.hlv`) is a security-focused systems dialect of H. Its self-hosted compiler (`hvc`, written in H) splits each program into a supervising Broker and a sandboxed Target process.
 
 - **OS sandboxing:** App code and C FFI run in a restricted Target process (`seccomp-bpf` + Landlock on Linux, Capsicum on FreeBSD, Seatbelt on macOS, Restricted Token + Job Object + Win32k lockdown on Windows). An `@[nogc]` Broker handles privileged work over IPC and shared memory.
 - **Provenance tracking:** `hvc` tracks input trust levels and branch leakage (`pc_bits`, `res_bits`), and rejects unannotated `extern "C"` calls unless marked `@[opaque]` or explicitly opted in.
@@ -91,20 +91,23 @@ Installing `h-lang` gives you nine tools: `hlc` (compiler, test runner, MCP serv
 | [hv-lang](https://github.com/hlangdev/hv-lang) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hv-lang/blob/main/LICENSE) | Security-focused systems dialect (`.hlv`) with `hvc`, Broker/Target sandboxing, and policy bytecode |
 | [hllibs](https://github.com/hlangdev/hllibs) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hllibs/blob/main/LICENSE) | Standard companion packages for windowing, graphics, GPU compute, GUI, audio, crypto, compression, SQLite, web, and tensor inference (`hlgpu` is BSD-3-Clause) |
 | [hlgpu](https://github.com/hlangdev/hlgpu) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hlgpu/blob/main/LICENSE) | Dynamic Vulkan 1.1+ compute runtime and SPIR-V 1.3 kernel builder |
-| [hl-zip](https://github.com/hlangdev/hllibs/tree/main/hl_zip) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hllibs/blob/main/LICENSE) | Parallel lossless compression library and `hlz` CLI (`HLZ1`, `LZ4`, `Zstd`) inside `hllibs` |
-| [hl-zbench](https://github.com/hlangdev/hl-zbench) | [![MIT](https://img.shields.io/badge/MIT-yellow.svg)](https://github.com/hlangdev/hl-zbench/blob/main/LICENSE) | Compression and tensor benchmark suite for `hl-zip` and `hltensor` |
+| [hl_zip](https://github.com/hlangdev/hllibs/tree/main/hl_zip) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hllibs/blob/main/LICENSE) | Lossless compression library and `hlz` CLI (parallel `HLZ1`, plus `LZ4` and `Zstd`) inside `hllibs` |
+| [hl-zbench](https://github.com/hlangdev/hl-zbench) | [![MIT](https://img.shields.io/badge/MIT-yellow.svg)](https://github.com/hlangdev/hl-zbench/blob/main/LICENSE) | Compression and tensor benchmark suite for `hl_zip` and `hltensor` |
+| [hlav](https://github.com/hlangdev/hlav) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hlav/blob/main/LICENSE) | Audio format (`.hlav`), freestanding codec library (`libhlav`), and native conversion CLI in H |
+| [hlnnt](https://github.com/hlangdev/hlnnt) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hlnnt/blob/main/LICENSE) | Neural Network of Transformers (NNT) implementation in H with optional Vulkan compute via `hlgpu` |
 | [hbench](https://github.com/hlangdev/hbench) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hbench/blob/main/LICENSE) | Cross-language benchmark suite with parity checks, `hlbench`, and `hlbench-gui` |
 | [hlgrep](https://github.com/hlangdev/hlgrep) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/hlgrep/blob/main/LICENSE) | Ripgrep-compatible search tool in pure H (`--no-gc`) with SIMD scanning and an NFA regex engine |
 | [shade](https://github.com/hlangdev/shade) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/shade/blob/main/LICENSE) | Fast native terminal emulator written in H for Wayland and X11 on Linux and FreeBSD |
 | [hlinfer](https://github.com/hlangdev/hlinfer) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hlinfer/blob/main/LICENSE) | Local LLM runner, OpenAI/Codex API server, and coding agent for `.safetensors` models (CPU and Vulkan GPU) |
 | [hlsand](https://github.com/hlangdev/hlsand) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hlsand/blob/main/LICENSE) | Multi-threaded falling-sand and thermodynamics sandbox (`@[nogc]`, Linux and FreeBSD `x86_64`) |
 | [redoubt](https://github.com/hlangdev/redoubt) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/redoubt/blob/main/LICENSE) | 2.5D WAD/BSP first-person engine in H with a 32-bit software renderer and cross-platform windowing/audio |
-| [Osmium-Engine](https://github.com/hlangdev/Osmium-Engine) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/Osmium-Engine/blob/main/LICENSE) | 2D/3D game engine in H with Vulkan and D3D11 2D rendering, physics, audio, and a scene editor |
+| [Osmium-Engine](https://github.com/hlangdev/Osmium-Engine) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/Osmium-Engine/blob/main/LICENSE) | 2D/3D game engine in H and HV with Vulkan and D3D11 2D rendering, physics, audio, and a scene editor |
 | [Verglas](https://github.com/hlangdev/Verglas) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/Verglas/blob/main/LICENSE) | Temporal upscaling, frame generation, and hybrid ray tracing in H, V, HV, and Corbel IR (`.cbir`) |
 | [corbel](https://github.com/hlangdev/corbel) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/corbel/blob/main/LICENSE) | Graphics and compute API in `@[nogc]` H with a verified shader IR, software rasterizer, and Linux `amdgpu` backend |
+| [hylos](https://github.com/hlangdev/hylos) | [![BSD-3-Clause](https://img.shields.io/badge/BSD--3--Clause-green.svg)](https://github.com/hlangdev/hylos/blob/main/LICENSE) | Fast-install FreeBSD 15.2 desktop OS with freestanding H kernel modules, UEFI boot manager, OpenZFS installer, and XFCE |
 | [homebrew-hlang](https://github.com/hlangdev/homebrew-hlang) | [![Apache-2.0](https://img.shields.io/badge/Apache--2.0-blue.svg)](https://github.com/hlangdev/homebrew-hlang/blob/main/LICENSE) | Homebrew tap for H and companion tools on Linux and macOS |
 
-`hlgpu` and `hl-zbench` live both as standalone repos and as packages inside `hllibs`.
+`hlgpu` and `hl-zbench` exist both as standalone repos and as packages inside `hllibs` (`hllibs/hlgpu` is BSD-3-Clause; `hllibs/hl_zbench` is Apache-2.0, while standalone `hl-zbench` is MIT). The standalone `hlgpu` and `hl-zbench` repos lag behind the `hllibs` packages.
 
 ## Quick Install
 
@@ -136,7 +139,7 @@ sudo apt install h-lang
 brew install hlangdev/hlang/h-lang
 ```
 
-**Build from source** (needs GCC or Clang, and optionally LLVM 14+; pass `NO_LLVM=1 ./scripts/bootstrap.sh` for the C backend only):
+**Build from source** (needs GCC or Clang, and optionally LLVM 15+; pass `NO_LLVM=1 ./scripts/bootstrap.sh` for the C backend only):
 
 ```sh
 git clone https://github.com/hlangdev/h-lang.git
@@ -151,7 +154,7 @@ Release archives and `SHA256SUMS.txt` are on [GitHub Releases](https://github.co
 
 - **Frozen syntax:** H's syntax and grammar are frozen. Compiler releases focus on bug fixes, runtime stability, and tooling.
 - **Self-hosted:** `hlc`, the GC runtime (`runtime/hl_gc.hln`), `std/`, and the bundled tools are written in H. Cold builds bootstrap from compressed C11 seeds (`bootstrap/hlc_seed.c.gz`, `bootstrap/hlc_seed_nollvm.c.gz`).
-- **Backends:** LLVM (`14+`, developed on 22–23) is the default when enabled. `--backend c` covers the C11 bootstrap subset and reports unsupported constructs directly.
+- **Backends:** LLVM (`15+`, developed on 22–23) is the default when enabled. `--backend c` covers the C11 bootstrap subset and reports unsupported constructs directly.
 - **Targets:** Prebuilt archives ship for Linux (`x86_64`, `aarch64`), Windows (`x86_64` MSVC), macOS (`arm64`), and FreeBSD (`x86_64`). Cross-target output also covers freestanding WebAssembly (`wasm32-unknown-unknown`, linked via `wasm-ld`) plus `armv7a-linux-gnueabihf`, `arm-none-eabi`, `i686-linux-gnu`, `i686-pc-windows-msvc`, and `aarch64-pc-windows-msvc` (native ARM32 and Windows ARM64 runtimes are not CI-tested).
 - **MCP and certificates:** `hlc --mcp` serves diagnostics, layout queries, IR/header output, and builds over stdio JSON-RPC (`--mcp-root` restricts file access; `--mcp-allow-exec` gates running tests). `--emit-cert` and `hlc verify-cert` cover frontend checks, `@[nogc]` freedom, `with_arena` non-escape, and C-ABI layouts (not backend codegen).
 - **HV:** `hvc` is self-hosted in H (LLVM default, `--backend=c11` supported) on Linux, FreeBSD, macOS, and Windows. See [hv-lang Releases](https://github.com/hlangdev/hv-lang/releases) and [CHANGELOG.md](https://github.com/hlangdev/hv-lang/blob/main/CHANGELOG.md).
