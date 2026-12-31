@@ -20,6 +20,10 @@
   <img alt="OS: FreeBSD" src="https://raw.githubusercontent.com/hlangdev/h-lang/main/assets/badges/os-freebsd.svg">
 </p>
 
+<p align="center">
+  Serious contributors and contributions are welcome — see each repository's <code>CONTRIBUTING.md</code> or reach out at <a href="mailto:hlnproject@proton.me">hlnproject@proton.me</a>.
+</p>
+
 ## What H is
 
 H uses Ruby-style block syntax and compiles to native code through LLVM or C (`--backend c`). You can stick with the default garbage collector, or opt out per function or per target when you want manual memory control.
