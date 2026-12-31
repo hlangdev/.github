@@ -120,11 +120,15 @@
         "2026-12-29T00:00:00Z": {
           "count": 95,
           "uniques": 7
+        },
+        "2026-12-30T00:00:00Z": {
+          "count": 38,
+          "uniques": 6
         }
       },
       "first_day": "2026-12-16T00:00:00Z",
-      "last_day": "2026-12-29T00:00:00Z",
-      "total_views": 941
+      "last_day": "2026-12-30T00:00:00Z",
+      "total_views": 979
     },
     "hlangdev/hv-lang": {
       "days": {
@@ -183,11 +187,15 @@
         "2026-12-29T00:00:00Z": {
           "count": 43,
           "uniques": 3
+        },
+        "2026-12-30T00:00:00Z": {
+          "count": 12,
+          "uniques": 9
         }
       },
       "first_day": "2026-12-16T00:00:00Z",
-      "last_day": "2026-12-29T00:00:00Z",
-      "total_views": 162
+      "last_day": "2026-12-30T00:00:00Z",
+      "total_views": 174
     }
   }
 }
