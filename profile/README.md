@@ -11,6 +11,7 @@
 <p align="center">
   <a href="https://github.com/hlangdev/h-lang/blob/main/LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a>
   <a href="https://h-lang.dev"><img alt="Website: h-lang.dev" src="https://img.shields.io/badge/Website-h--lang.dev-ea4335.svg"></a>
+  <img alt="Repo views" src="https://raw.githubusercontent.com/hlangdev/.github/main/badges/views-hlangdev.svg">
 </p>
 
 <p align="center">

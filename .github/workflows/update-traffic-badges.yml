@@ -1,0 +1,37 @@
+name: Update Traffic View Badges
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: traffic-badges
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch GitHub traffic views and render SVG badges
+        env:
+          TRAFFIC_STATS_TOKEN: ${{ secrets.TRAFFIC_STATS_TOKEN }}
+        run: python3 scripts/update-traffic-badges.py --root .
+
+      - name: Commit updated badges if changed
+        run: |
+          if git diff --quiet -- badges/; then
+            echo "No badge changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add badges/
+          git commit -m "Update cumulative traffic view badges"
+          git push
