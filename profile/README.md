@@ -122,10 +122,10 @@ Installing `h-lang` gives you nine tools: `hlc` (compiler, test runner, MCP serv
 curl -fsSL https://h-lang.dev/install.sh | sh
 ```
 
-**Windows (`x86_64`):**
+**Windows (`x86_64`) via WinGet:**
 
 ```powershell
-irm https://h-lang.dev/install.ps1 | iex
+winget install buntatoes.h-lang
 ```
 
 Linking on Windows needs Visual Studio Build Tools or MinGW-w64 (`--linker gnu`).
