@@ -57,11 +57,15 @@
         "2026-12-30T00:00:00Z": {
           "count": 0,
           "uniques": 0
+        },
+        "2026-12-31T00:00:00Z": {
+          "count": 5,
+          "uniques": 1
         }
       },
       "first_day": "2026-12-17T00:00:00Z",
-      "last_day": "2026-12-30T00:00:00Z",
-      "total_views": 7
+      "last_day": "2026-12-31T00:00:00Z",
+      "total_views": 12
     },
     "hlangdev/h-lang": {
       "days": {
@@ -124,11 +128,15 @@
         "2026-12-30T00:00:00Z": {
           "count": 38,
           "uniques": 6
+        },
+        "2026-12-31T00:00:00Z": {
+          "count": 441,
+          "uniques": 112
         }
       },
       "first_day": "2026-12-16T00:00:00Z",
-      "last_day": "2026-12-30T00:00:00Z",
-      "total_views": 979
+      "last_day": "2026-12-31T00:00:00Z",
+      "total_views": 1420
     },
     "hlangdev/hv-lang": {
       "days": {
@@ -191,11 +199,15 @@
         "2026-12-30T00:00:00Z": {
           "count": 12,
           "uniques": 9
+        },
+        "2026-12-31T00:00:00Z": {
+          "count": 63,
+          "uniques": 14
         }
       },
       "first_day": "2026-12-16T00:00:00Z",
-      "last_day": "2026-12-30T00:00:00Z",
-      "total_views": 174
+      "last_day": "2026-12-31T00:00:00Z",
+      "total_views": 237
     }
   }
 }
