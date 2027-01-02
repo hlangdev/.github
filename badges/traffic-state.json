@@ -136,11 +136,15 @@
         "2026-12-31T00:00:00Z": {
           "count": 441,
           "uniques": 112
+        },
+        "2027-01-01T00:00:00Z": {
+          "count": 489,
+          "uniques": 92
         }
       },
       "first_day": "2026-12-16T00:00:00Z",
-      "last_day": "2026-12-31T00:00:00Z",
-      "total_views": 1420
+      "last_day": "2027-01-01T00:00:00Z",
+      "total_views": 1909
     },
     "hlangdev/HV": {
       "days": {
