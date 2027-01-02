@@ -11,8 +11,8 @@ import urllib.request
 from pathlib import Path
 
 REPOS = [
-    ("hlangdev/h-lang", "views-h-lang.svg", "views", "#E62429"),
-    ("hlangdev/hv-lang", "views-hv-lang.svg", "views", "#2563EB"),
+    ("hlangdev/H", "views-h-lang.svg", "views", "#E62429"),
+    ("hlangdev/HV", "views-hv-lang.svg", "views", "#2563EB"),
     ("hlangdev/.github", "views-hlangdev.svg", "repo views", "#4C1"),
 ]
 
@@ -129,7 +129,7 @@ def main() -> int:
     if not seed_map and not token:
         print(
             "error: TRAFFIC_STATS_TOKEN is not set. Create a fine-grained PAT with "
-            "'Administration: Read-only' on hlangdev/{h-lang,hv-lang,.github} and add it "
+            "'Administration: Read-only' on hlangdev/{H,HV,.github} and add it "
             "as the TRAFFIC_STATS_TOKEN Actions secret on hlangdev/.github.",
             file=sys.stderr,
         )
